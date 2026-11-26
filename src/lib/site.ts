@@ -1,6 +1,6 @@
 import type { Locale } from '../i18n/types';
 
-export type PublicPage = 'home' | 'account';
+export type PublicPage = 'home' | 'account' | 'pricing';
 
 /** Vite base (`/` locally, `/repo/` on a GitHub Pages project site). Always starts with `/`. */
 export function siteBase(): string {
@@ -23,17 +23,18 @@ export function localeHref(locale: string): string {
 
 export function pageHref(locale: string, page: PublicPage): string {
   const base = siteBase();
-  return page === 'account' ? `${base}/${locale}/account` : `${base}/${locale}`;
+  return page === 'home' ? `${base}/${locale}` : `${base}/${locale}/${page}`;
 }
 
 /** Locale is null on `/` so the saved or browser language can stay in place. */
 export function parseRoute(pathname: string): { locale: Locale | null; page: PublicPage } {
   const path = appPath(pathname);
-  const account = path === '/account' || path.endsWith('/account');
+  const page: PublicPage =
+    path === '/pricing' || path.endsWith('/pricing') ? 'pricing' : path === '/account' || path.endsWith('/account') ? 'account' : 'home';
   let locale: Locale | null = null;
   if (path === '/en' || path.startsWith('/en/')) locale = 'en';
   else if (path === '/ar' || path.startsWith('/ar/')) locale = 'ar';
-  return { locale, page: account ? 'account' : 'home' };
+  return { locale, page };
 }
 
 export function publicUrl(path: string): string {

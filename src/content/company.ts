@@ -1,6 +1,6 @@
 // Facts shared by both locales, exactly as they appear in the Company Profile.
 export const CONTACT = {
-  phone: '+920 940 958 963',
+  phone: '+963 958 940 920',
   email: 'vizora.gr@gmail.com',
   social: 'visoragroup',
   facebook: 'https://www.facebook.com/visoragroup',

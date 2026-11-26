@@ -99,4 +99,20 @@ export interface Dictionary {
     title: string;
     items: { question: string; answer: string }[];
   };
+  pricing: {
+    nav: string;
+    metaTitle: string;
+    metaDescription: string;
+    title: string;
+    lead: string;
+    plan: string;
+    monthlyLabel: string;
+    annualLabel: string;
+    annualNote: string;
+    yearlyLabel: string;
+    seatLabel: string;
+    features: string[];
+    paymentNote: string;
+    trial: string;
+  };
 }

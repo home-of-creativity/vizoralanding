@@ -226,9 +226,36 @@ const en: Dictionary = {
       },
       {
         question: 'Where is VIZORA and how do I reach them?',
-        answer: 'VIZORA is in Damascus, Syria. Phone +920 940 958 963. Email vizora.gr@gmail.com.',
+        answer: 'VIZORA is in Damascus, Syria. Phone +963 958 940 920. Email vizora.gr@gmail.com.',
+      },
+      {
+        question: 'What does VIZORA analyse?',
+        answer:
+          'VIZORA reads an Excel or CSV file, checks how full the columns are, their shapes, and the formulas between columns on the same row, then builds a dashboard from the columns that exist in the file.',
+      },
+      {
+        question: 'Is the file data sold?',
+        answer:
+          'No. File data stays inside the company account. A platform admin does not see cell contents unless the company grants temporary support access.',
       },
     ],
+  },
+  pricing: {
+    nav: 'Pricing',
+    metaTitle: 'Pricing | VIZORA',
+    metaDescription:
+      'All-in-One Business Plan: $24.99 per month, or $19.99 per month billed annually. Team accounts are $7 per month. Online payment is not available yet.',
+    title: 'Pricing',
+    lead: 'Everything you need to turn company data into clear decisions, in one place.',
+    plan: 'All-in-One Business Plan',
+    monthlyLabel: 'Monthly subscription',
+    annualLabel: 'Annual subscription',
+    annualNote: 'billed once a year',
+    yearlyLabel: 'Yearly total',
+    seatLabel: 'Team sub-account',
+    features: ['Smart dashboard and KPIs', 'Custom data setup and onboarding', 'Secure cloud storage', 'One-click PDF report export'],
+    paymentNote: 'Online payment is not available yet. A subscription is activated by contacting VIZORA by phone or email.',
+    trial: 'Start a free trial',
   },
 };
 

@@ -1,4 +1,5 @@
 import { CLIENTS, CONTACT, FOUNDED_YEAR } from '../content/company';
+import { PRICING, usd } from '../content/pricing';
 import ar from '../i18n/locales/ar';
 import en from '../i18n/locales/en';
 import type { Dictionary, Locale } from '../i18n/types';
@@ -6,12 +7,12 @@ import type { Dictionary, Locale } from '../i18n/types';
 /** Public origin used in canonical URLs, the sitemap and llms.txt. */
 export const SITE_ORIGIN = 'https://vizorabi.com';
 
-export type GeoPage = 'home' | 'account';
+export type GeoPage = 'home' | 'account' | 'pricing';
 
 const COPY: Record<Locale, Dictionary> = { ar, en };
 
 export function pagePath(locale: Locale, page: GeoPage): string {
-  return page === 'account' ? `/${locale}/account` : `/${locale}`;
+  return page === 'home' ? `/${locale}` : `/${locale}/${page}`;
 }
 
 export function pageUrl(locale: Locale, page: GeoPage): string {
@@ -21,6 +22,7 @@ export function pageUrl(locale: Locale, page: GeoPage): string {
 export function pageCopy(locale: Locale, page: GeoPage): { title: string; description: string } {
   const t = COPY[locale];
   if (page === 'account') return { title: t.account.metaTitle, description: t.account.metaDescription };
+  if (page === 'pricing') return { title: t.pricing.metaTitle, description: t.pricing.metaDescription };
   return { title: t.meta.title, description: t.meta.description };
 }
 
@@ -42,6 +44,7 @@ function homeArticle(locale: Locale): string {
   const clients = CLIENTS.map((name) => `<li>${esc(name)}</li>`).join('');
   const faq = t.faq.items.map((item) => `<h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p>`).join('');
   const account = pageUrl(locale, 'account');
+  const pricing = pageUrl(locale, 'pricing');
   const other = pageUrl(locale === 'ar' ? 'en' : 'ar', 'home');
 
   return `<article class="crawl" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
@@ -58,6 +61,14 @@ ${paragraphs(t.objectives.items)}
 ${paragraphs(t.mission.paragraphs)}
 <h2>${esc(t.services.title)}</h2>
 <ul>${services}</ul>
+<h2>${esc(t.pricing.title)}</h2>
+<p><strong>${esc(t.pricing.plan)}</strong>. ${esc(t.pricing.lead)}</p>
+<ul>
+<li>${esc(t.pricing.monthlyLabel)}: ${usd(PRICING.monthly)}</li>
+<li>${esc(t.pricing.annualLabel)}: ${usd(PRICING.annualMonthly)} (${esc(t.pricing.annualNote)}, ${esc(t.pricing.yearlyLabel)} ${usd(PRICING.annualYearly)}, ${PRICING.savingsPercent}%)</li>
+<li>${esc(t.pricing.seatLabel)}: ${usd(PRICING.seatMonthly)}</li>
+</ul>
+<p><a href="${esc(pricing)}">${esc(t.pricing.nav)}</a></p>
 <h2>${esc(t.achievements.title)}</h2>
 <ul>${achievements}</ul>
 <h2>${esc(t.why.title)}</h2>
@@ -70,7 +81,7 @@ ${faq}
 <p>${esc(t.contact.labels.phone)}: <a href="tel:${esc(CONTACT.phone.replace(/\s/g, ''))}" dir="ltr">${esc(CONTACT.phone)}</a><br />
 ${esc(t.contact.labels.email)}: <a href="mailto:${esc(CONTACT.email)}" dir="ltr">${esc(CONTACT.email)}</a><br />
 ${esc(t.contact.labels.location)}: ${esc(t.contact.location)}</p>
-<p><a href="${esc(account)}">${esc(t.account.nav)}</a> · <a href="${esc(other)}" hreflang="${locale === 'ar' ? 'en' : 'ar'}" lang="${locale === 'ar' ? 'en' : 'ar'}">${locale === 'ar' ? 'English' : 'العربية'}</a></p>
+<p><a href="${esc(account)}">${esc(t.account.nav)}</a> · <a href="${esc(pricing)}">${esc(t.pricing.nav)}</a> · <a href="${esc(other)}" hreflang="${locale === 'ar' ? 'en' : 'ar'}" lang="${locale === 'ar' ? 'en' : 'ar'}">${locale === 'ar' ? 'English' : 'العربية'}</a></p>
 </article>`;
 }
 
@@ -92,8 +103,33 @@ function accountArticle(locale: Locale): string {
 </article>`;
 }
 
+function pricingArticle(locale: Locale): string {
+  const t = COPY[locale];
+  const features = t.pricing.features.map((item) => `<li>${esc(item)}</li>`).join('');
+  const home = pageUrl(locale, 'home');
+  const account = pageUrl(locale, 'account');
+
+  return `<article class="crawl" lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
+<h1>${esc(t.pricing.title)}</h1>
+<p>${esc(t.pricing.lead)}</p>
+<h2>${esc(t.pricing.plan)}</h2>
+<ul>
+<li>${esc(t.pricing.monthlyLabel)}: ${usd(PRICING.monthly)}</li>
+<li>${esc(t.pricing.annualLabel)}: ${usd(PRICING.annualMonthly)} (${esc(t.pricing.annualNote)})</li>
+<li>${esc(t.pricing.yearlyLabel)}: ${usd(PRICING.annualYearly)}</li>
+<li>${esc(t.pricing.seatLabel)}: ${usd(PRICING.seatMonthly)}</li>
+</ul>
+<ul>${features}</ul>
+<p>${esc(t.pricing.paymentNote)} <a href="tel:${esc(CONTACT.phone.replace(/\s/g, ''))}" dir="ltr">${esc(CONTACT.phone)}</a> · <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></p>
+<p><a href="${esc(PRICING.trialUrl)}">${esc(t.pricing.trial)}</a></p>
+<p><a href="${esc(home)}">${esc(t.nav.home)}</a> · <a href="${esc(account)}">${esc(t.account.nav)}</a></p>
+</article>`;
+}
+
 export function crawlArticle(locale: Locale, page: GeoPage): string {
-  return page === 'account' ? accountArticle(locale) : homeArticle(locale);
+  if (page === 'account') return accountArticle(locale);
+  if (page === 'pricing') return pricingArticle(locale);
+  return homeArticle(locale);
 }
 
 export function jsonLd(locale: Locale, page: GeoPage): string {
@@ -157,7 +193,7 @@ export function jsonLd(locale: Locale, page: GeoPage): string {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.nav.home, item: home },
-        { '@type': 'ListItem', position: 2, name: t.account.nav, item: url },
+        { '@type': 'ListItem', position: 2, name: page === 'pricing' ? t.pricing.nav : t.account.nav, item: url },
       ],
     });
   }
