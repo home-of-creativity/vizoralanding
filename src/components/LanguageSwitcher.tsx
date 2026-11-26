@@ -2,13 +2,13 @@ import { Fragment, type MouseEvent } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 import { LOCALES, type Locale } from '../i18n/types';
 import { cx } from '../lib/cx';
-import { localeHref } from '../lib/site';
+import { pageHref } from '../lib/site';
 
 const NAMES: Record<Locale, string> = { ar: 'العربية', en: 'English' };
 
 /** AR | EN — real links to the alternate-language URLs, switched client-side. */
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const { locale, t, switchLocale } = useLocale();
+  const { locale, page, t, switchLocale } = useLocale();
 
   const go = (e: MouseEvent<HTMLAnchorElement>, next: Locale) => {
     e.preventDefault();
@@ -25,7 +25,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             </span>
           )}
           <a
-            href={localeHref(l)}
+            href={pageHref(l, page)}
             hrefLang={l}
             lang={l}
             aria-label={NAMES[l]}

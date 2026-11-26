@@ -2,12 +2,13 @@ import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { FOUNDED_YEAR } from '../content/company';
 import { useLocale } from '../i18n/LocaleContext';
+import { pageHref } from '../lib/site';
 import { canUseParallax, gsap, prefersReducedMotion, useGSAP } from '../lib/motion';
 import { HeroVisual } from './HeroVisual';
 import { Container } from './ui';
 
 export function Hero({ play }: { play: boolean }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const root = useRef<HTMLElement>(null);
   const entrance = useRef<gsap.core.Timeline | null>(null);
 
@@ -170,12 +171,15 @@ export function Hero({ play }: { play: boolean }) {
             </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a data-hero-cta href="#services" className="btn-primary group">
-              {t.hero.ctaServices}
+            <a data-hero-cta href={pageHref(locale, 'account')} className="btn-primary group">
+              {t.account.nav}
               <ArrowRight
                 aria-hidden
                 className="size-4 transition-transform duration-300 rtl:-scale-x-100 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
               />
+            </a>
+            <a data-hero-cta href="#services" className="btn-secondary">
+              {t.hero.ctaServices}
             </a>
             <a data-hero-cta href="#contact" className="btn-secondary">
               {t.hero.ctaContact}

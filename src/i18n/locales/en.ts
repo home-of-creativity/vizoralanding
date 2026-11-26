@@ -165,6 +165,71 @@ const en: Dictionary = {
       subject: 'Message from',
     },
   },
+  account: {
+    nav: 'Create an account',
+    metaTitle: 'Create an account | VIZORA',
+    metaDescription:
+      'Request a VIZORA company account. Send the company name, email, phone number and business type. After the company approves the request, you receive a link to set your password.',
+    title: 'Create an account',
+    lead: 'Send your company details. The company reviews the request, and after approval you receive a link to set your password and open the analysis workspace.',
+    stepsTitle: 'What happens after you send it',
+    steps: [
+      'You choose a business type and enter the company name, email and phone number.',
+      'You agree to the privacy policy and send the request.',
+      'The form shows the result: received, or why it was not accepted.',
+      'After approval, an email arrives with a link to set your password.',
+    ],
+    companyName: 'Company name',
+    email: 'Email',
+    phone: 'Phone',
+    businessType: 'Business type',
+    choose: 'Choose a business type',
+    submit: 'Send request',
+    sending: 'Sending your request…',
+    success: 'Your request has been received and is under review. We will email you once it is approved.',
+    invalid: 'Some fields need your attention.',
+    error: 'The request could not be sent. Check your connection and try again.',
+    privacyBefore: 'I agree to the ',
+    privacyLink: 'privacy policy',
+    privacyAfter: ' and allow this request to be reviewed.',
+    types: {
+      accounting: 'Accounting and audit',
+      finance: 'Financial services',
+      retail: 'Retail',
+      wholesale: 'Wholesale and distribution',
+      manufacturing: 'Manufacturing',
+      construction: 'Construction',
+      services: 'Services',
+      healthcare: 'Healthcare',
+      education: 'Education',
+      hospitality: 'Hospitality',
+      restaurant: 'Restaurants',
+      hotel: 'Hotels',
+      tourism: 'Tourism',
+      hospital: 'Hospitals',
+      real_estate: 'Real estate',
+      other: 'Other',
+    },
+  },
+  faq: {
+    title: 'Questions',
+    items: [
+      {
+        question: 'What does VIZORA offer?',
+        answer:
+          'VIZORA is a team of statistics and data science experts in Damascus, Syria, offering data analysis and management, bookkeeping, remote financial management, financial analysis, and interactive reports and dashboards.',
+      },
+      {
+        question: 'How do I request an account?',
+        answer:
+          'On the account page, send the company name, email, phone number and business type, and agree to the privacy policy. The company reviews the request, and after approval you receive a link to set your password.',
+      },
+      {
+        question: 'Where is VIZORA and how do I reach them?',
+        answer: 'VIZORA is in Damascus, Syria. Phone +920 940 958 963. Email vizora.gr@gmail.com.',
+      },
+    ],
+  },
 };
 
 export default en;

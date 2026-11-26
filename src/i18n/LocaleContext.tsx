@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
-import { appPath, localeHref } from '../lib/site';
+import { pageHref, parseRoute, type PublicPage } from '../lib/site';
 import ar from './locales/ar';
 import en from './locales/en';
 import type { Dictionary, Locale } from './types';
@@ -13,16 +13,12 @@ interface LocaleValue {
   locale: Locale;
   dir: 'rtl' | 'ltr';
   t: Dictionary;
+  page: PublicPage;
   switching: boolean;
   switchLocale: (next: Locale) => void;
 }
 
 const LocaleContext = createContext<LocaleValue | null>(null);
-
-function localeFromPath(pathname: string): Locale | null {
-  const path = appPath(pathname);
-  return path === '/en' ? 'en' : path === '/ar' ? 'ar' : null;
-}
 
 /** The inline script in index.html already resolved path → storage → browser → Arabic. */
 function initialLocale(): Locale {
@@ -41,6 +37,7 @@ function currentAnchor() {
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
+  const [page, setPage] = useState<PublicPage>(() => parseRoute(location.pathname).page);
   const [switching, setSwitching] = useState(false);
   const anchorRef = useRef<{ id: string; top: number } | null>(null);
   const busy = useRef(false);
@@ -63,12 +60,14 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [locale]);
 
   useEffect(() => {
-    if (localeFromPath(location.pathname) !== locale) {
-      history.replaceState(null, '', `${localeHref(locale)}${location.hash}`);
+    const parsed = parseRoute(location.pathname);
+    if (parsed.locale !== locale) {
+      history.replaceState(null, '', `${pageHref(locale, parsed.page)}${location.hash}`);
     }
     const onPop = () => {
-      const fromPath = localeFromPath(location.pathname);
-      if (fromPath) setLocale(fromPath);
+      const next = parseRoute(location.pathname);
+      if (next.locale) setLocale(next.locale);
+      setPage(next.page);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -79,7 +78,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       if (next === locale || busy.current) return;
       const commit = () => {
         anchorRef.current = currentAnchor();
-        history.pushState(null, '', `${localeHref(next)}${location.hash}`);
+        history.pushState(null, '', `${pageHref(next, page)}${location.hash}`);
         setLocale(next);
       };
       if (prefersReducedMotion()) {
@@ -98,12 +97,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
         );
       }, FADE_MS);
     },
-    [locale],
+    [locale, page],
   );
 
   const value = useMemo<LocaleValue>(
-    () => ({ locale, dir: locale === 'ar' ? 'rtl' : 'ltr', t: dictionaries[locale], switching, switchLocale }),
-    [locale, switching, switchLocale],
+    () => ({ locale, dir: locale === 'ar' ? 'rtl' : 'ltr', t: dictionaries[locale], page, switching, switchLocale }),
+    [locale, page, switching, switchLocale],
   );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;

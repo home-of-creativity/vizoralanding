@@ -1,3 +1,5 @@
+import type { BusinessType } from '../content/account';
+
 export type Locale = 'ar' | 'en';
 
 export const LOCALES: Locale[] = ['ar', 'en'];
@@ -69,5 +71,32 @@ export interface Dictionary {
       note: string;
       subject: string;
     };
+  };
+  account: {
+    nav: string;
+    metaTitle: string;
+    metaDescription: string;
+    title: string;
+    lead: string;
+    stepsTitle: string;
+    steps: string[];
+    companyName: string;
+    email: string;
+    phone: string;
+    businessType: string;
+    choose: string;
+    submit: string;
+    sending: string;
+    success: string;
+    invalid: string;
+    error: string;
+    privacyBefore: string;
+    privacyLink: string;
+    privacyAfter: string;
+    types: Record<BusinessType, string>;
+  };
+  faq: {
+    title: string;
+    items: { question: string; answer: string }[];
   };
 }

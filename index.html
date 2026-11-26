@@ -4,13 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#5D2B7C" />
+    <!--vz:head:start-->
     <title>VIZORA</title>
     <meta name="description" content="" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="VIZORA" />
-    <meta property="og:title" content="VIZORA" />
-    <meta property="og:description" content="" />
-    <meta property="og:image" content="/images/office-dashboard-day.webp" />
+    <!--vz:head:end-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       // Applies locale and theme before first paint so there is no direction or colour flash.
@@ -20,7 +17,7 @@
         var path = location.pathname.replace(/\/+$/, '') || '/';
         if (base && (path === base || path.indexOf(base + '/') === 0)) path = path.slice(base.length) || '/';
         path = path.replace(/\/+$/, '');
-        var locale = path === '/en' ? 'en' : path === '/ar' ? 'ar' : null;
+        var locale = path === '/en' || path.indexOf('/en/') === 0 ? 'en' : path === '/ar' || path.indexOf('/ar/') === 0 || path === '/account' || path.indexOf('/account/') === 0 ? 'ar' : null;
         try {
           if (!locale) locale = localStorage.getItem('vizora.locale');
         } catch (e) {}
@@ -37,6 +34,7 @@
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         if (theme === 'dark') d.classList.add('dark');
+        d.classList.add('js');
         d.style.colorScheme = theme;
       })();
     </script>
@@ -48,6 +46,9 @@
     />
   </head>
   <body>
+    <style>.js .crawl{display:none}.crawl{max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.7;font-family:IBM Plex Sans Arabic,Tahoma,system-ui,sans-serif}</style>
+    <!--vz:crawl:start-->
+    <!--vz:crawl:end-->
     <div id="root"></div>
     <noscript>VIZORA — Data Analysis · vizora.gr@gmail.com</noscript>
     <script type="module" src="/src/main.tsx"></script>

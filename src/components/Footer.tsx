@@ -1,14 +1,17 @@
 import { ArrowUp, Mail, MapPin } from 'lucide-react';
 import { CONTACT } from '../content/company';
 import { useLocale } from '../i18n/LocaleContext';
+import { pageHref } from '../lib/site';
 import { NAV_ITEMS } from './Navbar';
 import { FacebookIcon, InstagramIcon } from './SocialIcons';
 import { Container } from './ui';
 import { VizoraLogo } from './VizoraLogo';
 
 export function Footer() {
-  const { t } = useLocale();
+  const { t, locale, page } = useLocale();
   const links = NAV_ITEMS.filter((id) => id !== 'home');
+  const sectionHref = (id: (typeof links)[number]) => (page === 'home' ? `#${id}` : `${pageHref(locale, 'home')}#${id}`);
+  const homeHref = page === 'home' ? '#home' : pageHref(locale, 'home');
 
   return (
     <footer className="relative bg-vz-purple-deep text-white dark:bg-band-2">
@@ -19,16 +22,21 @@ export function Footer() {
       </div>
       <Container className="grid gap-12 py-16 md:grid-cols-[1fr_1.4fr_1fr]">
         <div>
-          <a href="#home" aria-label="VIZORA" className="logo-hover inline-block" dir="ltr">
+          <a href={homeHref} aria-label="VIZORA" className="logo-hover inline-block" dir="ltr">
             <VizoraLogo className="h-14 w-auto [&_.fill-logo]:fill-white" />
           </a>
         </div>
 
         <nav aria-label={t.nav.label}>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
+            <li>
+              <a href={pageHref(locale, 'account')} className="text-sm font-bold text-vz-yellow">
+                {t.account.nav}
+              </a>
+            </li>
             {links.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} className="text-sm font-medium text-white/75 transition-colors hover:text-vz-yellow">
+                <a href={sectionHref(id)} className="text-sm font-medium text-white/75 transition-colors hover:text-vz-yellow">
                   {t.nav[id]}
                 </a>
               </li>
@@ -66,7 +74,7 @@ export function Footer() {
         <Container className="flex items-center justify-between gap-4 py-5 text-xs text-white/55">
           <p dir="ltr">© {new Date().getFullYear()} VIZORA</p>
           <a
-            href="#home"
+            href={homeHref}
             aria-label={t.controls.backToTop}
             title={t.controls.backToTop}
             className="flex size-9 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-vz-yellow hover:text-vz-yellow"

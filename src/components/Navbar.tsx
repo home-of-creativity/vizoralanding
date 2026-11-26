@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 import type { SectionId } from '../i18n/types';
 import { cx } from '../lib/cx';
+import { pageHref } from '../lib/site';
 import { useActiveSection } from '../lib/useActiveSection';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeSwitcher } from './ThemeSwitcher';
@@ -20,8 +21,10 @@ export const NAV_ITEMS: readonly SectionId[] = [
 ];
 
 export function Navbar({ visible }: { visible: boolean }) {
-  const { t, switching } = useLocale();
+  const { t, switching, locale, page } = useLocale();
   const active = useActiveSection(NAV_ITEMS);
+  const sectionHref = (id: SectionId) => (page === 'home' ? `#${id}` : `${pageHref(locale, 'home')}#${id}`);
+  const homeHref = page === 'home' ? '#home' : pageHref(locale, 'home');
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +59,7 @@ export function Navbar({ visible }: { visible: boolean }) {
               scrolled ? 'h-16' : 'h-20',
             )}
           >
-            <a href="#home" aria-label="VIZORA" className="logo-hover shrink-0" dir="ltr">
+            <a href={homeHref} aria-label="VIZORA" className="logo-hover shrink-0" dir="ltr">
               <VizoraLogo
                 className={cx(
                   'w-auto origin-left transition-[height] duration-500 ease-out-soft',
@@ -70,7 +73,7 @@ export function Navbar({ visible }: { visible: boolean }) {
                 {NAV_ITEMS.map((id) => (
                   <li key={id}>
                     <a
-                      href={`#${id}`}
+                      href={sectionHref(id)}
                       aria-current={active === id ? 'location' : undefined}
                       className={cx(
                         'group relative block rounded-md px-2.5 py-2 text-[0.84rem] font-semibold whitespace-nowrap transition-colors duration-200',
@@ -92,6 +95,13 @@ export function Navbar({ visible }: { visible: boolean }) {
             </nav>
 
             <div className="flex items-center gap-1.5 sm:gap-2.5">
+              <a
+                href={pageHref(locale, 'account')}
+                aria-current={page === 'account' ? 'page' : undefined}
+                className="hidden rounded-full bg-vz-yellow px-3 py-2 text-sm font-bold text-vz-ink sm:inline-flex"
+              >
+                {t.account.nav}
+              </a>
               <LanguageSwitcher />
               <ThemeSwitcher />
               <button
@@ -111,7 +121,7 @@ export function Navbar({ visible }: { visible: boolean }) {
           </div>
         </div>
       </header>
-      <MobileMenu open={open} active={active} onClose={close} />
+      <MobileMenu open={open} active={active} onClose={close} sectionHref={sectionHref} />
     </>
   );
 }
@@ -120,12 +130,14 @@ function MobileMenu({
   open,
   active,
   onClose,
+  sectionHref,
 }: {
   open: boolean;
   active: SectionId;
   onClose: (restoreFocus: boolean) => void;
+  sectionHref: (id: SectionId) => string;
 }) {
-  const { t } = useLocale();
+  const { t, locale, page } = useLocale();
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -186,6 +198,16 @@ function MobileMenu({
         </div>
         <nav aria-label={t.nav.label} className="flex-1 overflow-y-auto px-4 py-5">
           <ul className="space-y-1">
+            <li>
+              <a
+                href={pageHref(locale, 'account')}
+                onClick={() => onClose(false)}
+                aria-current={page === 'account' ? 'page' : undefined}
+                className="flex items-center rounded-xl bg-vz-yellow px-3 py-3 text-base font-bold text-vz-ink"
+              >
+                {t.account.nav}
+              </a>
+            </li>
             {NAV_ITEMS.map((id, i) => (
               <li
                 key={id}
@@ -196,7 +218,7 @@ function MobileMenu({
                 style={{ transitionDelay: open ? `${80 + i * 35}ms` : '0ms' }}
               >
                 <a
-                  href={`#${id}`}
+                  href={sectionHref(id)}
                   onClick={() => onClose(false)}
                   aria-current={active === id ? 'location' : undefined}
                   className={cx(

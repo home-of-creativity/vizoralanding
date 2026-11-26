@@ -5,9 +5,11 @@ import { LogoAnimation } from './components/LogoAnimation';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { AboutSection } from './components/sections/AboutSection';
+import { AccountSection } from './components/sections/AccountSection';
 import { AchievementsSection } from './components/sections/AchievementsSection';
 import { ClientsSection } from './components/sections/ClientsSection';
 import { ContactSection } from './components/sections/ContactSection';
+import { FaqSection } from './components/sections/FaqSection';
 import { MissionSection } from './components/sections/MissionSection';
 import { ObjectivesSection } from './components/sections/ObjectivesSection';
 import { ServicesSection } from './components/sections/ServicesSection';
@@ -19,11 +21,11 @@ import { ScrollTrigger } from './lib/motion';
 import { useDocumentMeta } from './lib/useDocumentMeta';
 
 export default function App() {
-  const { locale, t, switching } = useLocale();
-  const [showIntro, setShowIntro] = useState(true);
-  const [revealed, setRevealed] = useState(false);
+  const { locale, t, switching, page } = useLocale();
+  const [showIntro, setShowIntro] = useState(page === 'home');
+  const [revealed, setRevealed] = useState(page !== 'home');
 
-  useDocumentMeta(locale, t);
+  useDocumentMeta(locale, t, page);
 
   // Text length and direction change with the locale, so trigger positions must be recomputed.
   useEffect(() => {
@@ -44,20 +46,27 @@ export default function App() {
       <Navbar visible={revealed} />
       <div className={cx('locale-stage', switching && 'is-switching')}>
         <main id="main" tabIndex={-1} className="outline-none">
-          <Hero play={revealed} />
-          <AboutSection />
-          <VisionSection />
-          <ObjectivesSection />
-          <MissionSection />
-          <ServicesSection />
-          <AchievementsSection />
-          <WhyVizoraSection />
-          <ClientsSection />
-          <ContactSection />
+          {page === 'account' ? (
+            <AccountSection />
+          ) : (
+            <>
+              <Hero play={revealed} />
+              <AboutSection />
+              <VisionSection />
+              <ObjectivesSection />
+              <MissionSection />
+              <ServicesSection />
+              <AchievementsSection />
+              <WhyVizoraSection />
+              <ClientsSection />
+              <FaqSection />
+              <ContactSection />
+            </>
+          )}
         </main>
         <Footer />
       </div>
-      {showIntro && <LogoAnimation onReveal={() => setRevealed(true)} onDone={finishIntro} />}
+      {showIntro && page === 'home' && <LogoAnimation onReveal={() => setRevealed(true)} onDone={finishIntro} />}
     </>
   );
 }

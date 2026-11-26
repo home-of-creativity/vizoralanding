@@ -154,6 +154,14 @@ html.theme-instant *::after {
   background-color: var(--color-vz-yellow-deep);
   box-shadow: 0 14px 30px -14px rgb(226 194 74 / 0.9);
 }
+.btn-primary:disabled,
+.btn-primary:disabled:hover {
+  translate: 0;
+  scale: 1;
+  cursor: progress;
+  opacity: 0.75;
+  box-shadow: none;
+}
 
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-primary px-6 py-3 text-[0.95rem] font-bold text-primary;
