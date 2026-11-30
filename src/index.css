@@ -1,70 +1,5 @@
 @import 'tailwindcss';
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --font-en: 'Manrope', 'Segoe UI', system-ui, sans-serif;
-  --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-
-  --color-vz-purple: #5d2b7c;
-  --color-vz-purple-deep: #43195c;
-  --color-vz-yellow: #f2d763;
-  --color-vz-yellow-deep: #e2c24a;
-  --color-vz-ink: #2a1438;
-
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-bg-alt: var(--bg-alt);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-ink: var(--text);
-  --color-muted: var(--muted);
-  --color-line: var(--border);
-  --color-primary: var(--primary);
-  --color-primary-soft: var(--primary-soft);
-  --color-band: var(--band);
-  --color-band-2: var(--band-2);
-  --color-logo: var(--logo-purple);
-}
-
-:root {
-  --bg: #ffffff;
-  --bg-alt: #f8f5fb;
-  --surface: #ffffff;
-  --surface-2: #f3edf8;
-  --text: #2a1438;
-  --muted: #5f5270;
-  --border: #e9e0f0;
-  --primary: #5d2b7c;
-  --primary-soft: #f0e7f7;
-  --band: #5d2b7c;
-  --band-2: #4b2066;
-  --logo-purple: #5d2b7c;
-  --shadow-card: 0 1px 2px rgb(42 20 56 / 0.04), 0 8px 24px -12px rgb(42 20 56 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(42 20 56 / 0.05), 0 18px 40px -18px rgb(93 43 124 / 0.35);
-  --grid-line: rgb(93 43 124 / 0.07);
-}
-
-.dark {
-  --bg: #130a1b;
-  --bg-alt: #1a0f25;
-  --surface: #20132d;
-  --surface-2: #291a39;
-  --text: #f6f1ea;
-  --muted: #b8acc4;
-  --border: rgb(196 165 226 / 0.13);
-  --primary: #b98fdb;
-  --primary-soft: rgb(185 143 219 / 0.12);
-  --band: #2a153d;
-  --band-2: #22112f;
-  --logo-purple: #a77ccb;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
-  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.35), 0 20px 44px -18px rgb(0 0 0 / 0.75);
-  --grid-line: rgb(196 165 226 / 0.06);
-}
+@import './theme.css';
 
 @layer base {
   html {
@@ -174,9 +109,6 @@ html.theme-instant *::after {
   background-color: var(--primary);
   color: #fff;
   translate: 0 -2px;
-}
-.dark .btn-secondary:hover {
-  color: var(--color-vz-ink);
 }
 
 .field {

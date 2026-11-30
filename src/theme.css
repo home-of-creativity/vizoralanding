@@ -1,0 +1,100 @@
+/* VIZORA theme for the public site. Import this file once. */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-en: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --color-vz-purple: #5d2b7c;
+  --color-vz-purple-deep: #43195c;
+  --color-vz-yellow: #f2d763;
+  --color-vz-yellow-deep: #e2c24a;
+  --color-vz-ink: #2a1438;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-band: var(--band);
+  --color-band-2: var(--band-2);
+  --color-logo: var(--logo-purple);
+}
+
+:root {
+  --vz-night: #2a1438;
+  --vz-night-deep: #1c1028;
+  --vz-hover: #3a2550;
+  --vz-cream: #f6f1ea;
+  --vz-lilac: #e4c9f5;
+  --bg: #ffffff;
+  --bg-alt: #f8f5fb;
+  --surface: #ffffff;
+  --surface-2: #f3edf8;
+  --text: #2a1438;
+  --muted: #5f5270;
+  --border: #e9e0f0;
+  --primary: #5d2b7c;
+  --primary-soft: #f0e7f7;
+  --band: #5d2b7c;
+  --band-2: #4b2066;
+  --logo-purple: #5d2b7c;
+  --shadow-card: 0 1px 2px rgb(42 20 56 / 0.04), 0 8px 24px -12px rgb(42 20 56 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(42 20 56 / 0.05), 0 18px 40px -18px rgb(93 43 124 / 0.35);
+  --grid-line: rgb(93 43 124 / 0.07);
+  --chart-grid: #efe8f4;
+  --chart-axis: #5f5270;
+  --chart-text: #2b1d3a;
+  --chart-empty: #faf7fc;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #130a1b;
+  --bg-alt: var(--vz-night-deep);
+  --surface: #241430;
+  --surface-2: var(--vz-hover);
+  --text: var(--vz-cream);
+  --muted: #cbb8dc;
+  --border: rgb(215 180 240 / 0.28);
+  --primary: var(--vz-lilac);
+  --primary-soft: rgb(228 201 245 / 0.16);
+  --band: var(--vz-night);
+  --band-2: #160a1f;
+  --logo-purple: var(--vz-cream);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 40px -18px rgb(0 0 0 / 0.65);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.35), 0 20px 44px -18px rgb(0 0 0 / 0.75);
+  --grid-line: rgb(215 180 240 / 0.08);
+  --chart-grid: #4a3160;
+  --chart-axis: #cbb8dc;
+  --chart-text: var(--vz-cream);
+  --chart-empty: var(--vz-night-deep);
+}
+
+.dark .btn-primary:hover {
+  background-color: var(--color-vz-yellow-deep);
+  color: var(--color-vz-ink);
+}
+
+.dark .btn-secondary:hover {
+  background-color: var(--vz-hover);
+  color: var(--vz-cream);
+}
+
+.dark .field,
+.dark .field:hover {
+  background-color: var(--vz-night-deep);
+  color: var(--vz-cream);
+}
+
+.dark .field:focus {
+  border-color: var(--color-vz-yellow);
+  box-shadow: 0 0 0 4px rgb(242 215 99 / 0.18);
+}
